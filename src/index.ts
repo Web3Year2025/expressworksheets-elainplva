@@ -1,8 +1,11 @@
 import express, {Application, Request, Response} from "express";
+import userRoutes from '../routes/users';
+
 
 const PORT = process.env.PORT || 3030;
 
 const app: Application = express();
+app.use('/api/v1/users', userRoutes)
 
 app.get("/ping", async (_req : Request, res: Response) => {
     res.json({
