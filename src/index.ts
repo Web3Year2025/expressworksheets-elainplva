@@ -1,10 +1,13 @@
 import express, {Application, Request, Response} from "express";
+import morgan from "morgan";
 import userRoutes from '../routes/users';
 
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3030;
 
 const app: Application = express();
+app.use(morgan("tiny"));
+app.use(express.json());
 app.use('/api/v1/users', userRoutes)
 
 app.get("/ping", async (_req : Request, res: Response) => {

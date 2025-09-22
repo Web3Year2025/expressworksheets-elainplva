@@ -1,7 +1,7 @@
 ###
 ### POST Request for a contact 
 ## Expected result is ........
-POST http://localhost:3000/contacts HTTP/1.1
+POST http://localhost:3030/contacts HTTP/1.1
 content-type: application/json
 
 { "name" : "John Doe",
