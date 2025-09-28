@@ -6,13 +6,12 @@ import { initDb } from './database';
 
 dotenv.config();
 
-
 const PORT = Number(process.env.PORT) || 3001;
 
 const app: Application = express();
 app.use(morgan("tiny"));
-app.use('/api/v1/users', userRoutes)
-app.use(express.json()); //middleware to parse json data
+app.use(express.json());
+app.use('/api/v1/users', userRoutes);
 app.get("/ping", async (_req : Request, res: Response) => {
     res.json({
     message: "hello from Elain Polakova s00250500",
