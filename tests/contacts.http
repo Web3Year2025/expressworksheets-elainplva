@@ -1,5 +1,6 @@
-@enpoint = http://localhost:3001/api/v1/users
+@endpoint = http://localhost:3001/api/v1/users
 # @name postAUser
+# @name GETAllUsers
 
 ###
 ### POST Request for a contact 
