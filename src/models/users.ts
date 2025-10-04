@@ -5,5 +5,7 @@ export interface User {
     name: string;
     phonenumber: string;
     email: string;
+    dateJioned?: Date;
+    lastUpdated?: Date;
 
 }

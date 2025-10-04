@@ -11,8 +11,16 @@ export const getUsers = async (req: Request, res: Response) => {
     const users = (await collections.users?.find({}).toArray()) as unknown as User[];
 
   } catch (error) {
-    res.status(500).send("oppss");
-  }
+    if (error instanceof Error)
+    {
+     console.log(`issue with inserting ${error.message}`);
+    }
+    else{
+      console.log(`error with ${error}`)
+    }
+    res.status(400).send(`Unable to create new user`);
+ }
+
 };
 
 
@@ -28,6 +36,13 @@ export const getUserById = async (req: Request, res: Response) => {
       res.status(200).send(user);
     }
   } catch (error) {
+    if (error instanceof Error)
+    {
+     console.log(`issue with inserting ${error.message}`);
+    }
+    else{
+      console.log(`error with ${error}`)
+    }
     res.status(404).send(`Unable to find matching document with id: ${req.params.id}`);
   }
 };
@@ -38,7 +53,9 @@ export const createUser = async (req: Request, res: Response) => {
 
   console.log(req.body); //for now still log the data
 
-  const newUser = req.body as User; // note this is not a secure practice but will do for now.
+  const { name,  phonenumber, email, dob } = req.body;
+    const newUser : User = {name : name, phonenumber: phonenumber, email: email, dob : new Date(dob),
+    dateJoined: new Date(), lastUpdate : new Date()}
 
   try {
     const result = await collections.users?.insertOne(newUser)
@@ -51,7 +68,13 @@ export const createUser = async (req: Request, res: Response) => {
     }
   }
   catch (error) {
-    console.error(error);
+    if (error instanceof Error)
+    {
+     console.log(`issue with inserting ${error.message}`);
+    }
+    else{
+      console.log(`error with ${error}`)
+    }
     res.status(400).send(`Unable to create new user`);
   }
 };
