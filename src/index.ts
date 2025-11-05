@@ -2,7 +2,7 @@ import express, {Application, Request, Response} from "express";
 import morgan from "morgan";
 import userRoutes from '../routes/users';
 import dotenv from 'dotenv';
-import { initDb } from './database';
+import { initDb } from '../src/database';
 
 dotenv.config();
 
@@ -19,12 +19,5 @@ app.get("/ping", async (_req : Request, res: Response) => {
 });
 
 
-async function startServer() {
-  await initDb();
-  app.listen(PORT, () => {
-    console.log("PORT from env:", process.env.PORT);
-    console.log("Server is running on port", PORT);
-  });
-}
-
-startServer();
+initDb();
+export { app };
