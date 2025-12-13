@@ -1,16 +1,28 @@
 import { ObjectId } from "mongodb";
 import { z } from "zod";
+import Joi from "joi";
 
 export interface User {
-    id?: ObjectId;
+    _id?: ObjectId;
     name: string;
     phonenumber: string;
     email: string;
     dob?: Date;
     dateJoined?: Date;
     lastUpdate?: Date;
+    password?: string;
+    hashedPassword?: string;
     
 
+}
+
+export const ValidateUser = (user: User) => {
+  const userJoiSchema = Joi.object<User>({
+    name: Joi.string().min(3).required(),
+    phonenumber: Joi.string().min(10),
+    email: Joi.string().email().required(),
+      password: z.string().max(64)
+  });
 }
 
 export const createUserSchema = z.object({

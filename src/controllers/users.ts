@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
-import { collections } from '../src/database';
-import { User } from '../src/models/users';
+import { collections } from '../database';
+import { User } from '../models/users';
 import { ObjectId } from 'mongodb';
-import { createUserSchema } from '../src/models/users';
+import * as argon2 from 'argon2';
+import { createUserSchema } from '../models/users';
 import { date } from 'zod';
 
 
@@ -52,49 +53,49 @@ export const getUserById = async (req: Request, res: Response) => {
 
 
 export const createUser = async (req: Request, res: Response) => {
-
-  console.log(req.body); 
-  const validation = createUserSchema.safeParse(req.body);
-
-  
-
-  const { name,  phonenumber, email, dob } = req.body;
-    const newUser : User = {name : name, phonenumber: phonenumber, email: email, dob : new Date(),
-    dateJoined: new Date(), lastUpdate : new Date()}
-
-
+  const { name, phonenumber, email, dob, password } = req.body;
   try {
+    const existingUser = await collections.users?.findOne({ email: req.body.email })
+
+    if (existingUser) {
+      res.status(400).json({ "error": "existing email" });
+      return;
+    }
+
+    const newUser: User = {
+      name: name, phonenumber: phonenumber, email: email, dob: dob,
+      dateJoined: new Date(), lastUpdate: new Date()
+    }
+    newUser.hashedPassword = await argon2.hash(req.body.password)
     const result = await collections.users?.insertOne(newUser)
 
     if (result) {
       res.status(201).location(`${result.insertedId}`).json({ message: `Created a new user with id ${result.insertedId}` })
     }
     else {
-      res.status(500).send("Failed to create a new user.");
+      res.status(500).json({ "error": "Failed to create a new user." });
     }
   }
   catch (error) {
-    if (error instanceof Error)
-    {
-     console.log(`issue with inserting ${error.message}`);
+    if (error instanceof Error) {
+      console.log(`issue with inserting ${error.message}`);
     }
-    else{
+    else {
       console.log(`error with ${error}`)
     }
-    res.status(400).send(`Unable to create new user`);
+    res.status(500).json({ "error": "Failed to create a new user." });
   }
 };
 
 
 export const updateUser = (req: Request, res: Response) => {
   
-  console.log(req.body); //for now just log the data
+  console.log(req.body); 
 
   res.json({"message": `update user ${req.params.id} with data from the post message`})
 };
 
 export const deleteUser = (req: Request, res: Response) => {
-  // logic to delete user by ID from the database
 
   res.json({"message": `delete user ${req.params.id} from the database`})
 };

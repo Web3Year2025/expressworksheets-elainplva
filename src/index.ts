@@ -4,6 +4,7 @@ import userRoutes from './routes/users';
 import dotenv from 'dotenv';
 import { initDb } from '../src/database';
 import cors from 'cors';
+import  handleLogin  from "./routes/auth";
 
 
 dotenv.config();
@@ -13,6 +14,7 @@ const PORT = Number(process.env.PORT) || 3001;
 const app: Application = express();
 app.use(morgan("tiny"));
 app.use(express.json());
+app.use("/api/v1/auth", handleLogin);
 
 app.use(cors({
   origin: "http://localhost:4200",
