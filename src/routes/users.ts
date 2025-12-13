@@ -1,6 +1,6 @@
 import express, {Router} from 'express';
-import { validate } from '../src/middleware/validate.middleware';
-import { createUserSchema } from '../src/models/users';
+import { validate } from '../middleware/validate.middleware';
+import { createUserSchema } from '../models/users';
 import {
   getUsers,
   getUserById,
