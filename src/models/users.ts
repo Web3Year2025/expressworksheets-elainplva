@@ -12,8 +12,15 @@ export interface User {
     lastUpdate?: Date;
     password?: string;
     hashedPassword?: string;
+    role?: Role;
     
 
+}
+
+export enum Role {
+  admin = 'admin',
+  editor = 'editor',
+  none = ''
 }
 
 export const ValidateUser = (user: User) => {
@@ -29,7 +36,9 @@ export const createUserSchema = z.object({
   name: z.string().min(1),
   email: z.email(),
   dob: z.coerce.date(),
-  phonenumber: z.string()
+  phonenumber: z.string(),
+   password: z.string().min(6),
+  role: z.enum(['admin', 'editor', ''])
 
   
 });
