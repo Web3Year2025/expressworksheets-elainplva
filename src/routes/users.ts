@@ -1,6 +1,6 @@
-import express, {Router} from 'express';
+import express, { Router } from 'express';
 import { validate } from '../middleware/validate.middleware';
-import { validJWTProvided } from '../middleware/auth.middleware';
+import { isAdmin, validJWTProvided } from '../middleware/auth.middleware';
 import { createUserSchema } from '../models/users';
 import {
   getUsers,
@@ -13,12 +13,10 @@ import {
 
 const router: Router = express.Router();
 
-router.get('/', getUsers);
+router.get('/', validJWTProvided, getUsers);
 router.get('/:id', getUserById);
 router.post('/', validate(createUserSchema), createUser);
-router.put('/:id', updateUser);
-router.delete('/:id', deleteUser);
-router.delete('/:id', validJWTProvided, deleteUser);
 router.put('/:id', validJWTProvided, updateUser);
+router.delete('/:id', validJWTProvided, isAdmin, deleteUser);
 
 export default router;
